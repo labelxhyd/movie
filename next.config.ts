@@ -5,9 +5,6 @@ const live = process.env.SITE_LIVE === "true";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  turbopack: {
-    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
-  },
   async headers() {
     return [
       {

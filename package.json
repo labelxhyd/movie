@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev -p 3510",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
-    "@tailwindcss/turbopack": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.4",
