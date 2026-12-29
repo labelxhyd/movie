@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "title": "{app}: find film shoot locations by scene",
+    "description": "Describe your scene and find a real place to shoot it. Owners list homes, farms, offices and more for film teams."
+  },
+  "notice": "Early version. You can search places and create an account. Booking opens in a later update.",
+  "nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "how": "How it works",
+    "signIn": "Sign in",
+    "dashboard": "Dashboard",
+    "skip": "Skip to content",
+    "home": "{app} home",
+    "film": "Find places",
+    "owner": "My places",
+    "admin": "Admin",
+    "users": "People",
+    "account": "Account",
+    "signOut": "Sign out",
+    "places": "Places",
+    "find": "Find places"
+  },
+  "footer": {
+    "line": "Real places for film shoots.",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "photos": "Photo credits"
+  },
+  "home": {
+    "title": "Describe the scene. Find the place.",
+    "intro": "Tell us what happens in your shot, the way you would tell your cameraperson. {app} turns it into mood, place and light, then finds places that suit it.",
+    "startFilm": "Create an account",
+    "startOwner": "List your place",
+    "pick": "Pick a scene",
+    "reads": "What the search reads",
+    "example": "Example photo, not a listing.",
+    "scenes": {
+      "school": {
+        "name": "Eerie corridor",
+        "line": "A long empty school corridor. Light only at the far end. Something is wrong.",
+        "alt": "Dark, empty corridor with framed pictures and a bright doorway at the end",
+        "tags": "Corridor|Eerie|Indoors|Light at one end|Empty"
+      },
+      "house": {
+        "name": "Family home",
+        "line": "The old family house in the village. Tiled roof, stone walls, hard afternoon sun.",
+        "alt": "Old red stone house with a sloping tiled roof and a dusty yard",
+        "tags": "Old house|Tiled roof|Stone walls|Yard|Afternoon sun"
+      },
+      "village": {
+        "name": "Hill at dawn",
+        "line": "Dawn on a green hillside. Mist covers the trees, a few houses sit far below.",
+        "alt": "Misty green hillside with a few red-roofed houses",
+        "tags": "Hills|Mist|Dawn|Village|Wide view"
+      },
+      "tower": {
+        "name": "Rooftop chase",
+        "line": "They run through an unfinished tower. Bare concrete, open edges, no walls.",
+        "alt": "Unfinished concrete building with open floors",
+        "tags": "Unfinished building|Concrete|Chase|High floors|Open sides"
+      }
+    },
+    "bookTitle": "From scene to shoot day",
+    "steps": {
+      "describe": {
+        "title": "Describe",
+        "text": "Write the scene, or pick a genre, place and budget."
+      },
+      "hold": {
+        "title": "Hold the dates",
+        "text": "Pay part of the price to block your dates."
+      },
+      "confirm": {
+        "title": "Owner confirms",
+        "text": "The exact address and contact appear after the owner says yes."
+      },
+      "shoot": {
+        "title": "Shoot",
+        "text": "Pay the balance, arrive with your crew and start filming."
+      }
+    },
+    "ownerTitle": "Your place could be the next set",
+    "ownerText": "Homes, farms, shops, offices, schools and empty buildings all have a scene waiting for them. Listing is free. You set the price, the rules and the dates, and you approve each booking.",
+    "ownerAlt": "Red wooden house with a wide deck between palm trees",
+    "howMore": "See how it works",
+    "findMore": "Find places for this scene"
+  },
+  "how": {
+    "title": "How it works",
+    "intro": "Here is the full plan for film teams and owners. Search and accounts work today, and the rest opens step by step.",
+    "filmTitle": "For film teams",
+    "film1t": "Find places by scene",
+    "film1": "Describe the shot, or use filters for genre, place, language, budget, crew size and dates.",
+    "film2t": "Check the details",
+    "film2": "See photos, facilities, parking, power, noise rules and night shoot rules before you decide.",
+    "film3t": "Book with part payment",
+    "film3": "Part of the price blocks the dates. If the owner says no, you get all of it back.",
+    "film4t": "Get the address and shoot",
+    "film4": "The address and contact stay private until the booking is confirmed.",
+    "ownerTitle": "For owners",
+    "owner1t": "Add your place",
+    "owner1": "Upload photos, set prices by hour, day or night, and list your rules.",
+    "owner2t": "We check it",
+    "owner2": "Our team reviews the photos and proof before the place appears in search.",
+    "owner3t": "Approve bookings",
+    "owner3": "You or your manager accept or decline each request. Your calendar updates by itself.",
+    "owner4t": "Get paid",
+    "owner4": "Your payment is released after the shoot, less our commission.",
+    "cta": "Create an account"
+  },
+  "signIn": {
+    "title": "Sign in or create an account",
+    "intro": "We email you a 6-digit code. No password needed.",
+    "email": "Email address",
+    "send": "Email me a code",
+    "sending": "Sending…",
+    "google": "Continue with Google",
+    "or": "or",
+    "codeTitle": "Check your email",
+    "codeIntro": "We sent a 6-digit code to {email}. It works for 5 minutes.",
+    "code": "6-digit code",
+    "verify": "Sign in",
+    "checking": "Checking…",
+    "resend": "Send a new code",
+    "change": "Use a different email",
+    "unavailable": "Email sign-in is not switched on for this site yet.",
+    "alt": "Film crew working under studio lights",
+    "errors": {
+      "email": "Enter an email address like name@example.com.",
+      "code": "Enter the 6 numbers from the email.",
+      "wrong": "That code does not match. Check the email and try again.",
+      "expired": "This code has expired. Send a new one.",
+      "too_many": "Too many tries. Wait a while, then send a new code.",
+      "wait": "We just sent a code. Wait a minute before asking for another.",
+      "send": "We could not send the email. Try again in a few minutes.",
+      "suspended": "This account is paused. Contact support to reopen it.",
+      "server": "Sign-in is not working right now. Try again in a few minutes.",
+      "google": "Google sign-in did not finish. Try again, or use your email."
+    }
+  },
+  "welcome": {
+    "title": "Set up your account",
+    "name": "Your name",
+    "roleTitle": "What will you use {app} for?",
+    "roleHint": "Choose one or both. You can add the other later.",
+    "film": "I am looking for places to shoot",
+    "owner": "I have a place to list",
+    "profession": "Your work",
+    "choose": "Choose one",
+    "terms": "I agree to the <terms>terms</terms> and <privacy>privacy notice</privacy> for this test version.",
+    "save": "Create my account",
+    "saving": "Saving…",
+    "errors": {
+      "name": "Enter your name, at least 2 letters.",
+      "role": "Choose at least one.",
+      "profession": "Choose your work.",
+      "terms": "Tick the box to agree before continuing."
+    }
+  },
+  "professions": {
+    "director": "Director",
+    "producer": "Producer",
+    "executive_producer": "Executive producer",
+    "location_scout": "Location scout",
+    "cinematographer": "Cinematographer",
+    "photographer": "Photographer",
+    "art_director": "Art director",
+    "music_director": "Music director",
+    "creator": "Content creator",
+    "student": "Film student",
+    "production_manager": "Production manager",
+    "other": "Something else"
+  },
+  "film": {
+    "title": "Hello, {name}",
+    "browse": "Or start with a kind of place",
+    "all": "All places"
+  },
+  "owner": {
+    "title": "Hello, {name}",
+    "emptyTitle": "You have no places yet",
+    "emptyText": "Adding a place opens in the next update. Get your photos ready: wide shots in daylight, every room, the entrance and the parking area."
+  },
+  "admin": {
+    "title": "People",
+    "search": "Search by name or email",
+    "searchButton": "Search",
+    "none": "No one matches this search.",
+    "limit": "Showing the newest {count}. Search to find others.",
+    "noName": "No name yet",
+    "joined": "Joined {date}",
+    "roles": {
+      "film": "Film team",
+      "owner": "Owner",
+      "admin": "Admin",
+      "none": "Not set up"
+    },
+    "status": {
+      "active": "Active",
+      "suspended": "Paused"
+    },
+    "pause": "Pause account",
+    "reopen": "Reopen account",
+    "reason": "Reason",
+    "reasonHint": "Saved in the history with your name.",
+    "errors": {
+      "reason": "Write a reason of at least 5 letters.",
+      "not_allowed": "You cannot change this account.",
+      "not_found": "This account no longer exists."
+    }
+  },
+  "account": {
+    "title": "Account",
+    "email": "Email",
+    "name": "Your name",
+    "save": "Save name",
+    "saved": "Name saved.",
+    "uses": "What you use {app} for",
+    "film": "Finding places to shoot",
+    "owner": "Listing places",
+    "admin": "Running the site",
+    "addFilm": "Add finding places",
+    "addOwner": "Add listing places"
+  },
+  "legal": {
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "draft": "Draft for the test version. The final text needs a lawyer's review before launch.",
+    "terms1": "This is a test version. You can create an account, but you cannot book or pay for a place yet.",
+    "terms2": "Use your own name and email. Accounts that misuse the site can be paused.",
+    "terms3": "Test accounts and their data may be cleared before launch.",
+    "privacy1": "We store your name, email, chosen work, how you use the site and when you joined.",
+    "privacy2": "We use one cookie to keep you signed in. If you use Google, a second one lasts up to 10 minutes while you sign in.",
+    "privacy3": "We store the internet address used to request a sign-in code to stop misuse. We do not sell your details.",
+    "terms4": "Places come from public map data. Their owners have not joined or agreed to anything. Get the owner's permission before you film.",
+    "privacy4": "When you search by scene, your text appears in the page address and may be read by Anthropic's Claude AI to choose search words. We do not send your name or email with it. Do not paste confidential script pages.",
+    "privacy5": "Maps load from OpenStreetMap, which receives your internet address when a map is shown."
+  },
+  "email": {
+    "codeSubject": "{code} is your {app} sign-in code",
+    "codeText": "Your {app} sign-in code is {code}. It works for {minutes} minutes.\n\nIf you did not ask for this, you can ignore this email. Never share this code with anyone."
+  },
+  "errors": {
+    "notFoundTitle": "This page does not exist",
+    "notFoundText": "The link may be old or typed wrongly.",
+    "home": "Go to the home page",
+    "title": "This page did not load",
+    "text": "Something went wrong on our side. Try again.",
+    "retry": "Try again"
+  },
+  "search": {
+    "title": "Find places by scene",
+    "label": "Describe your scene",
+    "placeholder": "Two friends meet after ten years on an empty railway platform. It has just rained.",
+    "find": "Find places",
+    "reading": "Reading your scene…",
+    "readAs": "We read your scene as",
+    "remove": "Remove {word}",
+    "not": "Not {word}",
+    "filters": "Filters",
+    "filtersCount": "Filters ({count})",
+    "kind": "Kind of place",
+    "look": "Look and mood",
+    "setting": "Inside or outside",
+    "anySetting": "Inside or outside",
+    "state": "State",
+    "anyState": "Both states",
+    "town": "Town",
+    "anyTown": "All towns",
+    "apply": "Show places",
+    "clear": "Clear filters",
+    "missing": "We do not have {places} yet. These are the nearest places we can offer.",
+    "unread": "We could not find a place or mood in that text. Say where it happens or how it should feel, or try one of these scenes.",
+    "heading": "{count, plural, one {# place} other {# places}}{town, select, none {} other { in and around {town}}}",
+    "headingScene": "{count, plural, one {# place} other {# places}} for this scene{town, select, none {} other { in and around {town}}}",
+    "none": "No place matches all your choices. Remove a filter to see more.",
+    "pages": "Result pages",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next",
+    "toMap": "See them on a map"
+  },
+  "place": {
+    "samplePhoto": "Sample photo",
+    "realPhoto": "Photo of this place",
+    "kindIn": "{kind}, {where}",
+    "fits": "Fits:",
+    "check": "Ask about:",
+    "map": "Map of approximate positions",
+    "sampleAlt": "Sample photo of a {kind}",
+    "sampleNote": "Sample photos of {kinds}. They do not show this place.",
+    "realNote": "Photos of this place by",
+    "credits": "Photo credits",
+    "all": "All {kinds}",
+    "usualTitle": "What to expect",
+    "usualNote": "This is what {kinds} usually offer. Nobody has checked this place yet, so visit it before you plan a shoot.",
+    "scenes": "Scenes",
+    "sees": "What you see",
+    "feels": "Mood and period",
+    "notJoinedTitle": "The owner has not joined yet",
+    "notJoined": "You cannot book this place here. We list it as a suggestion from public map data. You need the owner's permission to film.",
+    "ownerTitle": "Is this your place?",
+    "ownerText": "Create an account now. Adding your own photos, prices and rules opens in the next update.",
+    "ownerButton": "Create an account",
+    "areaTitle": "Where it is",
+    "areaNote": "The map shows the area, about 1 km accurate.",
+    "similar": "Other {kinds} nearby",
+    "someRealNote": "{count, plural, one {The first photo shows} other {The first # photos show}} this place. The others are samples. By"
+  },
+  "credits": {
+    "title": "Photo credits",
+    "intro": "Photos from Unsplash are used under the Unsplash licence. Photos of real landmarks come from Wikimedia Commons under the licence shown, cropped and resized."
+  },
+  "adminPlaces": {
+    "title": "Places",
+    "count": "{all} places, {hidden} hidden",
+    "search": "Search by name",
+    "searchButton": "Search",
+    "onlyHidden": "Only hidden places",
+    "none": "No place matches this search.",
+    "visible": "On the site",
+    "hidden": "Hidden",
+    "hide": "Hide this place",
+    "show": "Show it again",
+    "reason": "Reason",
+    "limit": "Showing the first {count}. Search to find others.",
+    "errors": {
+      "reason": "Write a reason of at least 5 letters.",
+      "not_allowed": "You cannot change this place.",
+      "not_found": "This place no longer exists."
+    }
+  }
+}

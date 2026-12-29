@@ -1,0 +1,47 @@
+{
+  "name": "movie",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 3510",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:dev": "node scripts/dev-db.mjs",
+    "db:generate": "drizzle-kit generate",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@tailwindcss/turbopack": "^4.3.3",
+    "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-orm": "^0.45.4",
+    "leaflet": "^1.9.4",
+    "mysql2": "^3.27.0",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.5",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/leaflet": "^1.9.23",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "mysql-memory-server": "^1.18.0",
+    "vitest": "^5.1.2"
+  }
+}
