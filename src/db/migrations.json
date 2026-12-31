@@ -1,0 +1,26 @@
+{
+  "journal": {
+    "version": "7",
+    "dialect": "mysql",
+    "entries": [
+      {
+        "idx": 0,
+        "version": "5",
+        "when": 1798545539244,
+        "tag": "0000_base",
+        "breakpoints": true
+      },
+      {
+        "idx": 1,
+        "version": "5",
+        "when": 1798546974057,
+        "tag": "0001_places",
+        "breakpoints": true
+      }
+    ]
+  },
+  "files": {
+    "0000_base.sql": "CREATE TABLE `audit_log` (\n\t`id` varchar(36) NOT NULL,\n\t`actor_id` varchar(36) NOT NULL,\n\t`action` varchar(60) NOT NULL,\n\t`entity` varchar(40) NOT NULL,\n\t`entity_id` varchar(36) NOT NULL,\n\t`reason` varchar(500),\n\t`details` json,\n\t`created_at` datetime(3) NOT NULL,\n\tCONSTRAINT `audit_log_id` PRIMARY KEY(`id`)\n);\n--> statement-breakpoint\nCREATE TABLE `login_codes` (\n\t`id` varchar(36) NOT NULL,\n\t`email` varchar(254) NOT NULL,\n\t`code_hash` varchar(64) NOT NULL,\n\t`ip` varchar(45) NOT NULL,\n\t`attempts` int NOT NULL DEFAULT 0,\n\t`expires_at` datetime(3) NOT NULL,\n\t`used_at` datetime(3),\n\t`created_at` datetime(3) NOT NULL,\n\tCONSTRAINT `login_codes_id` PRIMARY KEY(`id`)\n);\n--> statement-breakpoint\nCREATE TABLE `sessions` (\n\t`token_hash` varchar(64) NOT NULL,\n\t`user_id` varchar(36) NOT NULL,\n\t`expires_at` datetime(3) NOT NULL,\n\t`created_at` datetime(3) NOT NULL,\n\tCONSTRAINT `sessions_token_hash` PRIMARY KEY(`token_hash`)\n);\n--> statement-breakpoint\nCREATE TABLE `user_roles` (\n\t`user_id` varchar(36) NOT NULL,\n\t`role` enum('film','owner','admin') NOT NULL,\n\t`created_at` datetime(3) NOT NULL,\n\tCONSTRAINT `user_roles_user_id_role_pk` PRIMARY KEY(`user_id`,`role`)\n);\n--> statement-breakpoint\nCREATE TABLE `users` (\n\t`id` varchar(36) NOT NULL,\n\t`email` varchar(254),\n\t`email_verified_at` datetime(3),\n\t`phone` varchar(20),\n\t`google_sub` varchar(64),\n\t`name` varchar(100),\n\t`profession` varchar(40),\n\t`locale` varchar(8) NOT NULL DEFAULT 'en',\n\t`status` enum('active','suspended') NOT NULL DEFAULT 'active',\n\t`terms_accepted_at` datetime(3),\n\t`invited_by` varchar(36),\n\t`created_at` datetime(3) NOT NULL,\n\tCONSTRAINT `users_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `users_email_unique` UNIQUE(`email`),\n\tCONSTRAINT `users_phone_unique` UNIQUE(`phone`),\n\tCONSTRAINT `users_google_sub_unique` UNIQUE(`google_sub`)\n);\n--> statement-breakpoint\nALTER TABLE `sessions` ADD CONSTRAINT `sessions_user_id_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint\nALTER TABLE `user_roles` ADD CONSTRAINT `user_roles_user_id_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE cascade ON UPDATE no action;--> statement-breakpoint\nCREATE INDEX `audit_entity_idx` ON `audit_log` (`entity`,`entity_id`);--> statement-breakpoint\nCREATE INDEX `login_codes_email_idx` ON `login_codes` (`email`,`created_at`);--> statement-breakpoint\nCREATE INDEX `login_codes_ip_idx` ON `login_codes` (`ip`,`created_at`);--> statement-breakpoint\nCREATE INDEX `sessions_user_idx` ON `sessions` (`user_id`);",
+    "0001_places.sql": "CREATE TABLE `hidden_places` (\n\t`place_id` varchar(80) NOT NULL,\n\t`hidden_by` varchar(36) NOT NULL,\n\t`created_at` datetime(3) NOT NULL,\n\tCONSTRAINT `hidden_places_place_id` PRIMARY KEY(`place_id`)\n);\n--> statement-breakpoint\nALTER TABLE `audit_log` MODIFY COLUMN `entity_id` varchar(80) NOT NULL;"
+  }
+}
