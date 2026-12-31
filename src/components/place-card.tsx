@@ -10,9 +10,9 @@ export async function PlaceCard({ place, match, eager, sizes }: { place: Place; 
   const names = (ids: (keyof typeof TAGS)[]) => ids.slice(0, 4).map((id) => TAGS[id].label.toLowerCase()).join(", ");
   return (
     <article className="group relative">
-      <div className="relative aspect-3/2 overflow-hidden bg-tint">
+      <div className="relative aspect-3/2 overflow-hidden rounded-xl bg-tint">
         <Image src={PHOTOS[place.photos[0]].file} alt="" fill sizes={sizes} preload={eager} className="object-cover" />
-        <p className="absolute bottom-0 left-0 bg-ink px-2 py-1 text-xs text-white">{place.real ? t("realPhoto") : t("samplePhoto")}</p>
+        <p className="absolute bottom-2.5 left-2.5 rounded-full bg-ink px-2.5 py-1 text-xs text-white">{place.real ? t("realPhoto") : t("samplePhoto")}</p>
       </div>
       <h3 className="mt-3 text-lg leading-snug [overflow-wrap:anywhere]">
         <Link href={`/places/${place.id}`} className="after:absolute after:inset-0 group-hover:underline">{place.name}</Link>

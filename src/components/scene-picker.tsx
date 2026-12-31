@@ -1,61 +1,56 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { SCENES, type SceneKey } from "@/lib/scenes";
 
-const SCENES = ["school", "house", "village", "tower"] as const;
-
-/** Shows how a written scene becomes search words. Radio buttons give keyboard control for free. */
-export function ScenePicker() {
+/** Shows a written scene, the words the search takes from it and the places it finds. Radio buttons give keyboard control for free. */
+export function ScenePicker({ results }: { results: Record<SceneKey, { count: number; cards: ReactNode }> }) {
   const t = useTranslations("home");
-  const [scene, setScene] = useState<(typeof SCENES)[number]>("school");
+  const [scene, setScene] = useState<SceneKey>("railway");
+  const line = t(`scenes.${scene}.line`);
   return (
-    <div className="on-dark bg-ink text-white">
-      <div className="wrap grid gap-8 py-8 lg:grid-cols-[1fr_1.9fr] lg:items-end lg:gap-12 lg:py-12">
-        <div className="order-2 lg:order-1">
-          <fieldset>
-            <legend className="mb-3 text-sm text-white/75">{t("pick")}</legend>
-            <div className="flex flex-wrap gap-2">
-              {SCENES.map((key) => (
-                <label
-                  key={key}
-                  className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/50 px-4 text-sm font-medium has-checked:border-mint has-checked:bg-mint has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-mint"
-                >
-                  <input type="radio" name="scene" value={key} checked={scene === key} onChange={() => setScene(key)} className="sr-only" />
-                  {t(`scenes.${key}.name`)}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <div aria-live="polite">
-            <p className="mt-6 text-xl leading-snug font-medium text-balance lg:min-h-[5.5em] lg:text-2xl">{t(`scenes.${scene}.line`)}</p>
-            <h2 className="mt-5 text-sm font-normal tracking-normal text-white/75">{t("reads")}</h2>
-            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-mint lg:min-h-[3.6em]">
-              {t(`scenes.${scene}.tags`).split("|").map((tag) => <li key={tag}>{tag}</li>)}
-            </ul>
-            <Link href={{ pathname: "/search", query: { scene: t(`scenes.${scene}.line`) } }} className="btn btn-main mt-6">{t("findMore")}</Link>
-          </div>
+    <section className="on-dark bg-ink py-16 text-white lg:py-24">
+      <div className="wrap">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <h2 className="h-part">{t("sceneTitle")}</h2>
+          <p className="max-w-[58ch] text-lg text-white/80">{t("sceneText")}</p>
         </div>
-        <figure className="order-1 lg:order-2">
-          <div className="relative aspect-[2.39] overflow-hidden bg-black">
-            {SCENES.map((key, i) => (
-              <Image
-                key={key}
-                src={`/photos/${key}.jpg`}
-                alt={scene === key ? t(`scenes.${key}.alt`) : ""}
-                aria-hidden={scene !== key}
-                fill
-                preload={i === 0}
-                sizes="(min-width: 1024px) 50rem, 100vw"
-                className={`object-cover motion-safe:transition-opacity motion-safe:duration-500 ${scene === key ? "opacity-100" : "opacity-0"}`}
-              />
+        <fieldset className="mt-9">
+          <legend className="sr-only">{t("pick")}</legend>
+          <div className="flex flex-wrap gap-2">
+            {Object.keys(SCENES).map((key) => (
+              <label key={key} className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-white/50 px-5 font-medium hover:border-white has-checked:border-mint has-checked:bg-mint has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-mint">
+                <input type="radio" name="sample" value={key} checked={scene === key} onChange={() => setScene(key as SceneKey)} className="sr-only" />
+                {t(`scenes.${key as SceneKey}.name`)}
+              </label>
             ))}
           </div>
-          <figcaption className="mt-2 text-sm text-white/75">{t("example")}</figcaption>
-        </figure>
+        </fieldset>
+        <div className="mt-6 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+          <figure className="relative flex min-h-96 flex-col justify-end overflow-hidden rounded-2xl bg-black lg:min-h-[34rem]">
+            {(Object.keys(SCENES) as SceneKey[]).map((key) => (
+              <Image key={key} src={SCENES[key]} alt={scene === key ? t(`scenes.${key}.alt`) : ""} aria-hidden={scene !== key} fill sizes="(min-width: 1024px) 44rem, 100vw" className={`object-cover motion-safe:transition-opacity motion-safe:duration-500 ${scene === key ? "opacity-100" : "opacity-0"}`} />
+            ))}
+            <figcaption aria-live="polite" className="relative bg-[linear-gradient(transparent,rgb(10_12_13/.78)_35%,rgb(10_12_13/.92))] px-5 pt-28 pb-6 sm:px-8 sm:pb-8">
+              <p className="max-w-[34ch] text-2xl leading-snug font-semibold text-balance sm:text-3xl">{line}</p>
+              <p className="mt-5 text-sm text-white/80">{t("reads")}</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {t(`scenes.${scene}.tags`).split("|").map((tag) => <li key={tag} className="rounded-full bg-white/18 px-3 py-1 text-sm">{tag}</li>)}
+              </ul>
+            </figcaption>
+          </figure>
+          <div className="flex flex-col rounded-2xl bg-white p-4 text-ink sm:p-5">
+            <h3 className="text-lg">{t("found", { count: results[scene].count })}</h3>
+            {/* Every list is in the page, so switching scenes needs no waiting. */}
+            {(Object.keys(SCENES) as SceneKey[]).map((key) => <div key={key} hidden={key !== scene} className="mt-3 flex-1">{results[key].cards}</div>)}
+            <Link href={{ pathname: "/search", query: { scene: line } }} className="btn btn-main mt-4 w-full">{t("findMore")}<ArrowRight aria-hidden className="size-4.5" /></Link>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

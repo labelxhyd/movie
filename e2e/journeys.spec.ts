@@ -25,7 +25,7 @@ const fresh = (who: string) => `${who}-${Date.now()}@example.com`;
 test("a visitor finds a place from a scene", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Describe your scene").fill("Ghost appears in an abandoned fort at night, not a temple");
-  await page.getByRole("button", { name: "Find places" }).click();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page).toHaveURL(/\/search\?/);
   await expect(page.getByText("We read your scene as")).toBeVisible();
   const cards = page.locator("article");
@@ -120,4 +120,51 @@ test("filters open on a phone", async ({ page }) => {
   await page.getByLabel("Town").selectOption("Warangal");
   await page.getByRole("button", { name: "Show places" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("in and around Warangal");
+});
+
+test("home search keeps the place and the time of day", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Describe your scene").fill("a king speaks to his soldiers");
+  await page.getByLabel("Where?").selectOption("Hyderabad");
+  await page.getByLabel("When?").selectOption("night");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await page.waitForURL(/\/search\?/);
+  expect(page.url()).toContain("town=Hyderabad");
+  await expect(page.getByLabel("Describe your scene")).toHaveValue("a king speaks to his soldiers, at night");
+
+  // Only a state, with no scene written.
+  await page.goto("/");
+  await page.getByLabel("Where?").selectOption("Telangana");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await page.waitForURL(/state=Telangana/);
+});
+
+test("menus open, close and lead to the right pages", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const fort = nav.getByRole("link", { name: /Forts & Palaces/ });
+  const cast = nav.getByRole("link", { name: /Cast & Talent/ });
+  await nav.getByText("Explore Locations").click();
+  await expect(fort).toBeVisible();
+  await nav.getByText("For Professionals").click();
+  await expect(cast).toBeVisible();
+  await expect(fort).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(cast).toBeHidden();
+  await nav.getByText("Explore Locations").click();
+  await page.mouse.click(300, 700);
+  await expect(fort).toBeHidden();
+  await nav.getByText("Explore Locations").click();
+  await fort.click();
+  await page.waitForURL(/\/search\?kind=/);
+  await page.getByRole("navigation", { name: "Main" }).getByText("Rent & Resources").click();
+  await page.getByRole("link", { name: /Equipment Rental/ }).click();
+  await page.waitForURL(/\/resources#equipment/);
+  await expect(page.getByText("Not open yet")).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/professionals");
+  await page.locator("header summary:visible").first().click();
+  await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible();
 });

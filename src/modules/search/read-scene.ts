@@ -83,7 +83,8 @@ export function readScene(scene: string): SceneRead {
     used.fill(true, from, to);
     hits.push({ from, to, meanings });
   };
-  for (const p of PHRASES) for (const m of text.matchAll(p.regex)) claim(m.index, m.index + m[0].length, p.meanings);
+  // Preparing a pattern is slow and there are thousands, so only phrases that are in the text get that far.
+  for (const p of PHRASES) if (text.includes(p.text)) for (const m of text.matchAll(p.regex)) claim(m.index, m.index + m[0].length, p.meanings);
 
   for (const m of text.matchAll(/[a-z]{5,}/g)) {
     if (used[m.index] || NOT_TYPOS.has(m[0])) continue;

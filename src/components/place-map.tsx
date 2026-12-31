@@ -35,7 +35,7 @@ export function PlaceMap({ points, zoom, className }: { points: Point[]; zoom?: 
         const note = document.createElement("div");
         note.textContent = p.note;
         text.append(link, note);
-        L.circleMarker([p.lat, p.lng], { radius: 8, color: "#22272a", weight: 2, fillColor: "#00ef88", fillOpacity: 1 }).bindPopup(text).addTo(map);
+        L.circleMarker([p.lat, p.lng], { radius: 8, color: "#22272a", weight: 2, fillColor: "#7ddb8c", fillOpacity: 1 }).bindPopup(text).addTo(map);
       }
       const fit = () => {
         if (!map) return;

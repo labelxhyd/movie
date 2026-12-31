@@ -1079,5 +1079,20 @@
   "url": "https://commons.wikimedia.org/wiki/File:Dolphin%27s_Nose_Lighthouse_-_panoramio.jpg",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "hero-dusk": {
+  "file": "/photos/hero-dusk.jpg",
+  "by": "Chris Murray",
+  "url": "https://unsplash.com/photos/man-holding-camera-at-the-desert-0qfv37Gqlzo"
+ },
+ "hero-night": {
+  "file": "/photos/hero-night.jpg",
+  "by": "Huong Do",
+  "url": "https://unsplash.com/photos/a-group-of-people-standing-around-a-camera-in-the-dark-LP24lfRFKis"
+ },
+ "hero-crew": {
+  "file": "/photos/hero-crew.jpg",
+  "by": "Martijn Baudoin",
+  "url": "https://unsplash.com/photos/silhouette-of-3-men-standing-besides-camera-p2IDT4qkB14"
  }
 }

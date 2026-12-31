@@ -3,7 +3,7 @@
     "title": "{app}: find film shoot locations by scene",
     "description": "Describe your scene and find a real place to shoot it. Owners list homes, farms, offices and more for film teams."
   },
-  "notice": "Early version. You can search places and create an account. Booking opens in a later update.",
+  "notice": "Early version. You can search places and create an account now. Booking, rentals and crew open in later updates.",
   "nav": {
     "label": "Main",
     "menu": "Menu",
@@ -19,46 +19,63 @@
     "account": "Account",
     "signOut": "Sign out",
     "places": "Places",
-    "find": "Find places"
+    "find": "Find places",
+    "tagline": "The Creative Production Ecosystem",
+    "explore": "Explore Locations",
+    "exploreAll": "Explore all locations",
+    "resources": "Rent & Resources",
+    "resourcesAll": "See what is coming",
+    "professionals": "For Professionals",
+    "professionalsAll": "Join as a professional",
+    "list": "List Your Space",
+    "later": "Later",
+    "laterNote": "Opens after locations",
+    "language": "Language",
+    "languageNow": "English",
+    "languageNote": "Site text in Telugu and Hindi comes later. You can already write your scene in Telugu or Hindi."
   },
   "footer": {
-    "line": "Real places for film shoots.",
+    "line": "Real places for film shoots in Andhra Pradesh and Telangana.",
+    "find": "Find",
+    "more": "Take part",
+    "legal": "About this site",
+    "allPlaces": "All places",
+    "how": "How it works",
+    "resources": "Rent & Resources",
+    "professionals": "For Professionals",
+    "list": "List your space",
     "terms": "Terms",
     "privacy": "Privacy",
     "photos": "Photo credits"
   },
   "home": {
-    "title": "Describe the scene. Find the place.",
-    "intro": "Tell us what happens in your shot, the way you would tell your cameraperson. {app} turns it into mood, place and light, then finds places that suit it.",
-    "startFilm": "Create an account",
-    "startOwner": "List your place",
-    "pick": "Pick a scene",
+    "startOwner": "List your space",
+    "pick": "Pick a sample scene",
     "reads": "What the search reads",
-    "example": "Example photo, not a listing.",
     "scenes": {
+      "railway": {
+        "name": "Rainy platform",
+        "line": "Two friends meet after ten years on an empty railway platform. It has just rained.",
+        "alt": "Wet, empty railway platform with misty hills behind",
+        "tags": "Railway station|Rain|Empty|Meeting"
+      },
       "school": {
         "name": "Eerie corridor",
         "line": "A long empty school corridor. Light only at the far end. Something is wrong.",
         "alt": "Dark, empty corridor with framed pictures and a bright doorway at the end",
         "tags": "Corridor|Eerie|Indoors|Light at one end|Empty"
       },
-      "house": {
-        "name": "Family home",
-        "line": "The old family house in the village. Tiled roof, stone walls, hard afternoon sun.",
-        "alt": "Old red stone house with a sloping tiled roof and a dusty yard",
-        "tags": "Old house|Tiled roof|Stone walls|Yard|Afternoon sun"
+      "fort": {
+        "name": "King at the fort",
+        "line": "A king speaks to his soldiers from the fort wall as the sun sets.",
+        "alt": "Stone walls and towers of Golconda Fort on a rocky hill",
+        "tags": "Fort|Royal|Speech|Sunset"
       },
       "village": {
         "name": "Hill at dawn",
         "line": "Dawn on a green hillside. Mist covers the trees, a few houses sit far below.",
-        "alt": "Misty green hillside with a few red-roofed houses",
+        "alt": "Green hills with low mist under an orange sky",
         "tags": "Hills|Mist|Dawn|Village|Wide view"
-      },
-      "tower": {
-        "name": "Rooftop chase",
-        "line": "They run through an unfinished tower. Bare concrete, open edges, no walls.",
-        "alt": "Unfinished concrete building with open floors",
-        "tags": "Unfinished building|Concrete|Chase|High floors|Open sides"
       }
     },
     "bookTitle": "From scene to shoot day",
@@ -81,10 +98,70 @@
       }
     },
     "ownerTitle": "Your place could be the next set",
-    "ownerText": "Homes, farms, shops, offices, schools and empty buildings all have a scene waiting for them. Listing is free. You set the price, the rules and the dates, and you approve each booking.",
+    "ownerText": "Homes, farms, shops, offices, schools and empty buildings all have a scene waiting for them. Create an account today. Adding your photos, price and rules opens in the next update.",
     "ownerAlt": "Red wooden house with a wide deck between palm trees",
     "howMore": "See how it works",
-    "findMore": "Find places for this scene"
+    "findMore": "Find places for this scene",
+    "heroLine1": "Find. Plan. Shoot.",
+    "heroLine2": "All in One Place.",
+    "heroText": "Locations, props, equipment, crews and more for films, series, ads and photoshoots.",
+    "slides": {
+      "dusk": "e.g. a rider stops at a dry hill as the sun sets",
+      "night": "e.g. a secret deal in an empty factory at night",
+      "crew": "e.g. two friends talk by a lake at sunset"
+    },
+    "where": "Where?",
+    "anywhere": "Anywhere",
+    "when": "When?",
+    "anytime": "Any time",
+    "times": {
+      "dawn": "Sunrise",
+      "day": "Daytime",
+      "sunset": "Sunset",
+      "night": "Night"
+    },
+    "popular": "Popular searches:",
+    "popularNames": {
+      "beach": "Beach",
+      "fort": "Heritage fort",
+      "forest": "Forest",
+      "resort": "Resort",
+      "factory": "Factory"
+    },
+    "photo": "Show photo {n}",
+    "pause": "Stop changing photos",
+    "play": "Change photos by themselves",
+    "kindsTitle": "Every shoot starts with a place",
+    "kindsText": "{places} places in and around {towns} towns in Andhra Pradesh and Telangana.",
+    "placeCount": "{count, plural, one {# place} other {# places}}",
+    "allKinds": "See all {count} kinds of place",
+    "sceneTitle": "Write the scene. See the places.",
+    "sceneText": "You do not need the right keyword. Say what happens and how it feels, in English, Telugu or Hindi, and the search works out the rest.",
+    "found": "{count, plural, one {# place fits} other {# places fit}} this scene",
+    "realTitle": "Landmarks worth a recce",
+    "realText": "These photos show the real place. Most other places still have a sample photo, and each one says so.",
+    "partsTitle": "One place for the whole shoot",
+    "partsText": "We are building it in steps. Locations are open today, and the rest joins them later.",
+    "openNow": "Open now",
+    "later": "Later",
+    "parts": {
+      "locations": {
+        "title": "Locations",
+        "text": "Search by scene, kind of place or town, and see each one on a map.",
+        "link": "Explore locations"
+      },
+      "resources": {
+        "title": "Rent & Resources",
+        "text": "What you carry to the set, from cameras to costumes.",
+        "link": "See what is coming"
+      },
+      "professionals": {
+        "title": "Professionals",
+        "text": "The people who make the shoot happen, in front of the camera and behind it.",
+        "link": "See who it is for"
+      }
+    },
+    "bookText": "This is how booking will work. It opens in a later update."
   },
   "how": {
     "title": "How it works",
@@ -279,7 +356,9 @@
     "page": "Page {page} of {pages}",
     "previous": "Previous",
     "next": "Next",
-    "toMap": "See them on a map"
+    "toMap": "See them on a map",
+    "go": "Search",
+    "readingShort": "Reading…"
   },
   "place": {
     "samplePhoto": "Sample photo",
@@ -329,6 +408,94 @@
       "reason": "Write a reason of at least 5 letters.",
       "not_allowed": "You cannot change this place.",
       "not_found": "This place no longer exists."
+    }
+  },
+  "menus": {
+    "locations": {
+      "heritage": {
+        "title": "Forts & Palaces",
+        "text": "Forts, palaces, caves, museums"
+      },
+      "nature": {
+        "title": "Nature & Water",
+        "text": "Beaches, forests, hills, lakes, waterfalls"
+      },
+      "worship": {
+        "title": "Places of Worship",
+        "text": "Temples, churches, mosques"
+      },
+      "travel": {
+        "title": "Stations & Ports",
+        "text": "Railway and bus stations, ports, lighthouse"
+      },
+      "stay": {
+        "title": "Hotels & Halls",
+        "text": "Hotels, resorts, wedding halls"
+      },
+      "work": {
+        "title": "Work & Study",
+        "text": "Factories, labs, hospitals, schools"
+      }
+    },
+    "resources": {
+      "equipment": {
+        "title": "Equipment Rental",
+        "text": "Cameras, lenses, lighting, grip"
+      },
+      "props": {
+        "title": "Props & Set Décor",
+        "text": "Furniture, art, set dressing"
+      },
+      "production": {
+        "title": "Production Rentals",
+        "text": "Tents, generators, vans, units"
+      },
+      "wardrobe": {
+        "title": "Wardrobe & Styling",
+        "text": "Costumes, accessories, styling kits"
+      },
+      "build": {
+        "title": "Build & Fabrication",
+        "text": "Set construction, art build, install"
+      }
+    },
+    "professionals": {
+      "cast": {
+        "title": "Cast & Talent",
+        "text": "Actors, models, voice artists"
+      },
+      "crew": {
+        "title": "Crew & Technicians",
+        "text": "DOP, gaffer, editor, sound and more"
+      },
+      "creative": {
+        "title": "Creative & Production",
+        "text": "Directors, producers, line producers"
+      },
+      "scouts": {
+        "title": "Recce & Location Scouts",
+        "text": "Location managers, fixers, permits"
+      },
+      "photographers": {
+        "title": "Photographers & Creators",
+        "text": "Photographers, DOPs, influencers"
+      }
+    }
+  },
+  "coming": {
+    "tag": "Not open yet",
+    "find": "Find a location",
+    "resources": {
+      "title": "Rent & Resources",
+      "text": "You will be able to rent what a shoot needs, next to the place you book. We are opening locations first, so nothing can be rented here yet.",
+      "cta": "Create an account",
+      "list": "What you will find here"
+    },
+    "professionals": {
+      "title": "For Professionals",
+      "text": "Film teams will be able to find and contact you here. Profiles are not open yet, but you can create an account now and tell us your work.",
+      "cta": "Join as a professional",
+      "list": "Who it is for"
     }
   }
 }

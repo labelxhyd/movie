@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const PAGES = [
   "/", "/search", "/search?scene=King+addresses+his+soldiers+before+the+war+at+sunset", "/search?scene=asdf", "/search?scene=inside+a+police+station",
-  "/places/golconda-fort-hyderabad", "/places/apollo-hospitals-hyderabad", "/how-it-works", "/sign-in", "/terms", "/privacy", "/photo-credits",
+  "/places/golconda-fort-hyderabad", "/places/apollo-hospitals-hyderabad", "/how-it-works", "/sign-in", "/terms", "/privacy", "/photo-credits", "/resources", "/professionals",
 ];
 
 for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1440, 900]]) {

@@ -4,11 +4,11 @@
   --color-white: #ffffff;
   --color-ink: #22272a;
   --color-muted: #5c6670;
-  --color-line: #dceae3;
-  --color-tint: #f6fbfa;
-  --color-mint: #00ef88;
-  --color-mint-soft: #beffe1;
-  --color-green: #00784a;
+  --color-line: #e0e6dd;
+  --color-tint: #f5f8f3;
+  --color-mint: #7ddb8c;
+  --color-mint-soft: #e3f3e0;
+  --color-green: #157a2d;
   --color-danger: #b3261e;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --breakpoint-xs: 26rem;
@@ -32,8 +32,8 @@
   .h-part { font-size: clamp(1.625rem, 3.2vw, 2.5rem); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .625rem; min-height: 3rem; padding: .625rem 1.5rem; border-radius: 40px; font-weight: 500; text-align: center; border: 1px solid transparent; }
   .btn:disabled { opacity: .6; cursor: progress; }
-  .btn-main { background: var(--color-mint); color: var(--color-ink); }
-  .btn-main:hover { background: #00d87b; }
+  .btn-main { background: var(--color-green); color: #fff; }
+  .btn-main:hover { background: #106324; }
   .btn-line { background: #fff; border-color: #aebcb6; }
   .btn-line:hover { border-color: var(--color-ink); }
   .btn-small { min-height: 2.75rem; padding: .375rem 1.125rem; font-size: .875rem; }
@@ -53,4 +53,18 @@
     .filters > form { margin-top: 0; }
     .filters::details-content { content-visibility: visible; overflow: visible; }
   }
+}
+
+/* Header menus and hero selects. */
+@layer components {
+  .nav-top { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .5rem; padding-inline: 1rem; border-radius: 12px; font-size: .9375rem; font-weight: 500; white-space: nowrap; list-style: none; }
+  .nav-top::-webkit-details-marker { display: none; }
+  .nav-top:hover { background: rgb(34 39 42 / .06); }
+  .nav-over .nav-top:hover, .nav-over details[open] > .nav-top { background: rgb(20 22 24 / .72); }
+  details[open] > .nav-top { background: rgb(34 39 42 / .08); }
+  details[open] > .nav-top .turn { rotate: 180deg; }
+  .bare-select { appearance: none; width: 100%; min-height: 1.75rem; background: transparent; font-weight: 600; text-overflow: ellipsis; cursor: pointer; }
+  .bare-select:focus-visible { outline: none; }
+  .bare-select option { font-weight: 400; color: var(--color-ink); }
+  .hero-field:focus-within { outline: 3px solid var(--color-green); outline-offset: 1px; }
 }

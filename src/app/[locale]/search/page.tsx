@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("search"))("title") };
 }
 
-const EXAMPLES = ["school", "house", "village", "tower"] as const;
+const EXAMPLES = ["school", "railway", "village", "fort"] as const;
 
 export default async function Search({ searchParams }: PageProps<"/[locale]/search">) {
   const q = parseQuery(await searchParams);
@@ -39,7 +39,7 @@ export default async function Search({ searchParams }: PageProps<"/[locale]/sear
   return (
     <SiteChrome wide>
       <section className="on-dark bg-ink text-white">
-        <div className="wrap max-w-[96rem] py-6 lg:py-8"><SceneForm scene={q.scene} town={q.town} max={SCENE_MAX} /></div>
+        <div className="wrap max-w-[96rem] py-6 lg:py-8"><SceneForm scene={q.scene} town={q.town ?? q.state} max={SCENE_MAX} /></div>
       </section>
       <div className="wrap max-w-[96rem] pt-6 pb-16 lg:pt-8">
         {words.length > 0 && (
